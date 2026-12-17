@@ -1,0 +1,13 @@
+services:
+  rapid-pitch:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      RAPID_PITCH_OLLAMA: "${RAPID_PITCH_OLLAMA:-http://host.docker.internal:11434}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - sessions:/data
+volumes:
+  sessions:
